@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contribuição</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+</head>
+<body>
+    <img th:src="@{/imagens/Logo Parolin.png}" alt="logo campus Parolin" title="logo Parolin" width="100%" height="100%">
+    <header>
+        <h1>Contribuição</h1>
+        <nav>
+            <ul class="nav justify-content-center">
+               <li><class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+               <li><class="nav-item"><a class="nav-link" th:href="@{/projetossociais}">Projetos Sociais</a></li>
+               <li><class="nav-item"><a class="nav-link" th:href="@{/contato}">Contato</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Seja um Mantenedor</h2>
+            <p>Com a sua doação, podemos continuar oferecendo oportunidades para crianças, adolescentes e membros da comunidade aprenderem, 
+               se desenvolverem e descobrirem novos talentos através do futebol, artes marciais, ballet e cuidados com pets. Cada contribuição 
+               faz a diferença e ajuda a transformar vidas. Junte-se a nós nessa missão! Acesse o QR code abaixo ou o link.	</p>
+            <img th:src="@{/imagens/Parolin QR Code.png}" alt="QR Code Parolin" title="QR Code Parolin">
+            <p><a th:href="@{/https://contribua.pibcuritiba.org.br/produtos/paginaproduto/238}">pibcuritiba.org/campusparolin/contribua</a></p>
+            <p>ou então transfira para o PIX: 75.051.458/0001-79 e envie o comprovante para: campusparolin@pibcuritiba.org.br. </p>
+        </section>
+        <br>
+    </main>
+    <footer>
+        <p>&copy; 2025 PIB Parolin</p>
+    </footer>
+</body>
+</html>

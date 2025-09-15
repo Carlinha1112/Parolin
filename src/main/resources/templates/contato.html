@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+</head>
+<body>
+    <img th:src="@{/imagens/Logo Parolin.png}" alt="logo campus Parolin" title="logo Parolin" width="100%" height="100%">
+    <header>
+        <h1>Entre em Contato</h1>
+        <nav>
+            <ul class="nav justify-content-center">
+                <li><class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/projetossociais}">Projetos Sociais</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contribua}">Contribua</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section>
+            <h2>Formulário de Contato</h2>
+            <div th:if="${mensagemSucesso}" class="alert alert-success" th:text="${mensagemSucesso}"></div>
+            <form th:action="@{/contato}" th:object="${contato}" method="post">
+                <label for="name">Nome:</label>
+                <input type="text" id="nome" th:field="*{nome}" required>
+                <div th:if="${#fields.hasErrors('nome')}" th:errors="*{nome}" class="text-danger"></div>
+                
+                <label for="email">Email:</label>
+                <input type="email" id="email" th:field="*{email}" required>
+                <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="text-danger"></div>
+                
+                <label for="telefone">Telefone:</label>
+                <input type="text" id="telefone" th:field="*{telefone}" required>
+                <div th:if="${#fields.hasErrors('telefone')}" th:errors="*{telefone}" class="text-danger"></div>
+                
+                <label for="mensagem">Mensagem:</label>
+                <textarea id="mensagem" th:field="*{mensagem}" required></textarea>
+                <div th:if="${#fields.hasErrors('mensagem')}" th:errors="*{mensagem}" class="text-danger"></div>
+                
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 PIB Parolin</p>
+    </footer>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+	<script>
+	$(document).ready(function(){
+		$('#telefone').mask('(00)00000-0000');
+	});
+	</script>
+</body>
+</html>

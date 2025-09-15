@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+</head>
+<body>
+    <img th:src="@{/imagens/Logo Parolin.png}" alt="logo campus Parolin" title="logo Parolin" width="100%" height="100%">
+    <header>
+        <nav>
+            <ul class="nav justify-content-center">
+                <li><class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/projetossociais}">Projetos Sociais</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contato}">Contato</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contribua}">Contribua</a></li>
+            </ul>
+        </nav>
+        <img th:src="@{/imagens/futebol.png}" alt="logo Futebol" title="Futebol" width="100%" height="100%">
+    </header>
+    <main>
+        <section>
+            <h2>FUTEBOL</h2>
+            <p>Este projeto utiliza o futebol como ferramenta de inclusão social e desenvolvimento pessoal para crianças 
+               e adolescentes. Por meio de treinos, atividades educativas e campeonatos, promovemos valores como disciplina, 
+               trabalho em equipe, respeito e cidadania, oferecendo um espaço seguro para o crescimento físico, emocional e social dos 
+               participantes. Venha participar! Clique no link abaixo para fazer sua inscrição.</p>
+            <li><a th:href="@{/inscricao}">INSCRIÇÃO</a></li>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 PIB Parolin</p>
+    </footer>
+</body>
+</html>

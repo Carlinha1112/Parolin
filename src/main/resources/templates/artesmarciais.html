@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+</head>
+<body>
+    <img th:src="@{/imagens/Logo Parolin.png}" alt="logo campus Parolin" title="logo Parolin" width="100%" height="100%">
+    <header>
+        <nav>
+            <ul class="nav justify-content-center">
+                <li><class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/projetossociais}">Projetos Sociais</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contato}">Contato</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contribua}">Contribua</a></li>
+            </ul>
+        </nav>
+        <img th:src="@{/imagens/artesmarciais.png}" alt="logo Artes Mariciais" title="Artes Marciais" width="100%" height="100%">
+    </header>
+    <main>
+        <section>
+            <h2>ARTES MARCIAIS</h2>
+            <p>Este é um projeto social que oferece aulas de artes marciais para crianças e adolescentes, promovendo desenvolvimento físico, 
+               emocional e social. Através da prática das artes marciais, os participantes aprendem valores como disciplina, respeito, autoconfiança e 
+               trabalho em equipe, em um ambiente seguro e acolhedor. Venha participar! Clique no link abaixo para fazer sua inscrição.</p>
+            <li><a th:href="@{/inscricao}">INSCRIÇÃO</a></li>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 PIB Parolin</p>
+    </footer>
+</body>
+</html>

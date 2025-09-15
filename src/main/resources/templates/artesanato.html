@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+</head>
+<body>
+    <img th:src="@{/imagens/Logo Parolin.png}" alt="logo campus Parolin" title="logo Parolin" width="100%" height="100%">
+    <header>
+        <nav>
+            <ul class="nav justify-content-center">
+                <li><class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/projetossociais}">Projetos Sociais</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contato}">Contato</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contribua}">Contribua</a></li>
+            </ul>
+        </nav>
+        <img th:src="@{/imagens/artesanato.png}" alt="logo Artesanato" title="Artesanato" width="100%" height="100%">
+    </header>
+    <main>
+        <section>
+            <h2>ARTESANATO</h2>
+            <p>O projeto de artesanato tem como objetivo oferecer à comunidade oportunidades de aprendizado e geração de renda. 
+               Os participantes recebem capacitação para produzir diversos objetos artesanais e, posteriormente, podem comercializá-los, 
+               contribuindo para o sustento familiar. Além do aspecto econômico, o projeto fortalece vínculos comunitários, valoriza a 
+               criatividade e promove a inclusão social. Venha participar! Clique no link abaixo para fazer sua inscrição.</p>
+            <li><a th:href="@{/inscricao}">INSCRIÇÃO</a></li>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 PIB Parolin</p>
+    </footer>
+</body>
+</html>

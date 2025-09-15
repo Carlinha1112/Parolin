@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfólio</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+</head>
+<body>
+    <img th:src="@{/imagens/Logo Parolin.png}" alt="logo campus Parolin" title="logo Parolin" width="100%" height="100%">
+    <header>
+        <nav>
+            <ul class="nav justify-content-center">
+                <li><class="nav-item"><a class="nav-link" th:href="@{/}">Inicio</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/projetossociais}">Projetos Sociais</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contato}">Contato</a></li>
+                <li><class="nav-item"><a class="nav-link" th:href="@{/contribua}">Contribua</a></li>
+            </ul>
+        </nav>
+        <img th:src="@{/imagens/sosvidaanimal.png}" alt="logo SOS Vida Animal" title="SOS Vida Animal" width="100%" height="100%">
+    </header>
+    <main>
+        <section>
+            <h2>SOS VIDA ANIMAL</h2>
+            <p>O SOS Vida Animal é um projeto social que ensina pessoas da comunidade a trabalhar com banho e tosa de pets, oferecendo 
+               capacitação profissional e prática supervisionada. Os participantes podem atuar no serviço dentro do campus, enquanto donos 
+               de pets podem agendar horários para cuidar de seus animais em um ambiente seguro e acolhedor. Entre em contato e solicite
+               um horário para trazer seu pet!</p>
+             	<li><a th:href="@{/contato}">Contato</a></li>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 PIB Parolin</p>
+    </footer>
+</body>
+</html>

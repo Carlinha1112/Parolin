@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contato</title>
+<link rel="stylesheet" href="/css/style.css">
+<link href="/webjars/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+<link rel="stylesheet"
+	href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap">
+</head>
+<body>
+	<img th:src="@{/imagens/Logo Parolin.png}" alt="logo campus Parolin"
+		title="logo Parolin" width="100%" height="100%">
+	<header>
+		<nav>
+			<ul>
+				<li><a th:href="@{/}">Inicio</a></li>
+				<li><a th:href="@{/projetossociais}">Projetos Sociais</a></li>
+				<li><a th:href="@{/contato}">Contato</a></li>
+				<li><a th:href="@{/contribua}">Contribua</a></li>
+			</ul>
+		</nav>
+	</header>
+	<main>
+		<section>
+			<h2>Formulário de Inscrição</h2>
+			<div th:if="${mensagemSucesso}" class="alert alert-success" th:text="${mensagemSucesso}"></div>
+			<form th:action="@{/inscricao}" th:object="${inscricao}"
+				method="post">
+
+				<!-- Projeto/Cursos Dropdown -->
+				<div>
+					<label for="curso">Projeto: *</label> <select id="curso"
+						th:field="*{curso}" required>
+						<option value="" disabled selected>Selecione um projeto</option>
+						<option th:each="curso : ${cursos}" th:value="${curso}"
+							th:text="${curso}"></option>
+					</select>
+					<div th:if="${#fields.hasErrors('curso')}" th:errors="*{curso}"
+						class="text-danger"></div>
+				</div>
+
+				<h3>Dados do Aluno</h3>
+
+				<div>
+					<label for="nomeAluno">Nome: *</label> <input type="text"
+						id="nomeAluno" th:field="*{nomeAluno}" required>
+					<div th:if="${#fields.hasErrors('nomeAluno')}"
+						th:errors="*{nomeAluno}" class="text-danger"></div>
+				</div>
+
+				<div>
+					<label for="dataNascimento">Data de Nascimento: *</label> <input
+						type="date" id="dataNascimento" th:field="*{dataNascimento}"
+						required>
+					<div th:if="${#fields.hasErrors('dataNascimento')}"
+						th:errors="*{dataNascimento}" class="text-danger"></div>
+				</div>
+
+				<div>
+					<label for="cpfAluno">CPF: *</label> <input type="text"
+						id="cpfAluno" th:field="*{cpfAluno}" required>
+					<div th:if="${#fields.hasErrors('cpfAluno')}"
+						th:errors="*{cpfAluno}" class="text-danger"></div>
+				</div>
+
+				<div>
+					<label for="telefone">Telefone: *</label> <input type="text"
+						id="telefone" th:field="*{telefone}" required>
+					<div th:if="${#fields.hasErrors('telefone')}"
+						th:errors="*{telefone}" class="text-danger"></div>
+				</div>
+
+				<div>
+					<label for="endereco">Endereço: *</label> <input type="text"
+						id="endereco" th:field="*{endereco}" required>
+					<div th:if="${#fields.hasErrors('endereco')}"
+						th:errors="*{endereco}" class="text-danger"></div>
+				</div>
+
+				<div>
+					<label for="email">Email: *</label> <input type="email" id="email"
+						th:field="*{email}" required>
+					<div th:if="${#fields.hasErrors('email')}" th:errors="*{email}"
+						class="text-danger"></div>
+				</div>
+
+				<h3>Dados do Responsável (se o aluno for menor de idade)</h3>
+
+				<div>
+					<label for="nomeResponsavel">Nome:</label> <input type="text"
+						id="nomeResponsavel" th:field="*{nomeResponsavel}">
+					<div th:if="${#fields.hasErrors('nomeResponsavel')}"
+						th:errors="*{nomeResponsavel}" class="text-danger"></div>
+				</div>
+
+				<div>
+					<label for="cpfResponsavel">CPF:</label> <input type="text"
+						id="cpfResponsavel" th:field="*{cpfResponsavel}">
+					<div th:if="${#fields.hasErrors('cpfResponsavel')}"
+						th:errors="*{cpfResponsavel}" class="text-danger"></div>
+				</div>
+
+				<button type="submit">Enviar</button>
+			</form>
+		</section>
+	</main>
+	<footer>
+		<p>&copy; 2025 PIB Parolin</p>
+	</footer>
+	<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.mask/1.14.16/jquery.mask.min.js"></script>
+	<script>
+	$(document).ready(function(){
+		$('#telefone').mask('(00)00000-0000');
+	});
+	</script>
+</body>
+</html>
